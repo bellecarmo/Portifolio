@@ -1,5 +1,8 @@
 const translations = {
   pt: {
+    previousArtwork: "Arte anterior", nextArtwork: "Próxima arte",
+    projectWhatIDid: "O que eu fiz", projectWhatILearned: "O que aprendi", breakfastTitle: "Café da Manhã", breakfastDescription: "Café da Manhã foi um trabalho universitário que tinha como objetivo transformar um poema, intitulado com esse mesmo nome, em uma narrativa em fotos. <span class=\"project-highlight-blue\">Também realizei esse projeto totalmente sozinha.</span>", breakfastLearning: "Sinto que esse trabalho me trouxe a experiência de dirigir atores, algo que nunca tinha feito antes. Graças a ele, aprendi a usar o Lightroom.", chainedDescription: "Trabalhei como <span class=\"project-highlight-blue\">artista de pixel art</span> em Chained2Hell e coloquei algumas das artes que fiz.", chainedLearning: "Aprendi a fazer artes e animações em pixel art, tive uma forte experiência com trabalho em grupo.",
+    projectWhatIDid: "O que eu fiz.", projectWhatILearned: "O que aprendi.",
     pageTitle: "Isabelle Carmo Lima | Cinema & Jogos",
     metaDescription: "Portfólio de Isabelle Carmo Lima, estudante de Cinema e técnica em Programação de Jogos Digitais.",
     heroArtLabel: "Foto de Isabelle em uma moldura Polaroid com recortes de colagem",
@@ -19,6 +22,9 @@ const translations = {
     contactEyebrow: "05 / CONTATO", contactTitle: "Vamos <span class=\"name-highlight\">conversar</span>?", contactDescription: "Se quiser conhecer mais sobre meus trabalhos, trocar ideias ou conversar sobre algum projeto, entre em contato!", contactButton: "bellecarmoolima@gmail.com <span aria-hidden=\"true\">↗</span>", footerNote: "Site com código feito com inteligência artificial. Mídias de autoria pessoal e humana.", backToTop: "VOLTAR AO TOPO ↑"
   },
   en: {
+    previousArtwork: "Previous artwork", nextArtwork: "Next artwork",
+    projectWhatIDid: "What I did", projectWhatILearned: "What I learned", breakfastTitle: "Breakfast", breakfastDescription: "Breakfast was a university project that aimed to turn a poem of the same name into a photographic narrative. <span class=\"project-highlight-blue\">I completed this entire project on my own.</span>", breakfastLearning: "This project gave me my first experience directing actors. I also learned how to use Lightroom.", chainedDescription: "I worked as a <span class=\"project-highlight-blue\">pixel artist</span> on Chained2Hell and included some of the art I created.", chainedLearning: "I learned to create pixel art and animations, and gained valuable experience working as part of a team.",
+    projectWhatIDid: "What I did.", projectWhatILearned: "What I learned.",
     pageTitle: "Isabelle Carmo Lima | Film & Games",
     metaDescription: "Portfolio of Isabelle Carmo Lima, a film student and Digital Game Programming technician.",
     heroArtLabel: "Photo of Isabelle in a Polaroid-style frame with collage cutouts",
@@ -147,6 +153,25 @@ const breakfastPhotos = [
   "IMG_2811.jpg", "IMG_2814.jpg", "IMG_2816.jpg", "IMG_2833.jpg", "IMG_2835.jpg",
   "IMG_2849.jpg"
 ];
+const chainedPhotos = Array.from({ length: 21 }, (_, index) => (index + 1) + ".png");
+const chainedImage = document.querySelector("#chained-gallery-image");
+const chainedCount = document.querySelector("#chained-gallery-count");
+if (chainedImage && chainedCount) {
+  let chainedIndex = 0;
+  const showChainedPhoto = () => {
+    chainedImage.src = chainedPhotos[chainedIndex];
+    chainedImage.alt = "Chained2Hell — arte " + (chainedIndex + 1) + " de " + chainedPhotos.length;
+    chainedCount.textContent = String(chainedIndex + 1).padStart(2, "0") + " / " + String(chainedPhotos.length).padStart(2, "0");
+  };
+  document.querySelector('[data-gallery-previous="chained"]')?.addEventListener("click", () => {
+    chainedIndex = (chainedIndex - 1 + chainedPhotos.length) % chainedPhotos.length;
+    showChainedPhoto();
+  });
+  document.querySelector('[data-gallery-next="chained"]')?.addEventListener("click", () => {
+    chainedIndex = (chainedIndex + 1) % chainedPhotos.length;
+    showChainedPhoto();
+  });
+}
 const breakfastImage = document.querySelector("#breakfast-gallery-image");
 const breakfastCount = document.querySelector("#breakfast-gallery-count");
 if (breakfastImage && breakfastCount) {

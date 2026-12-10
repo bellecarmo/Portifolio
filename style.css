@@ -745,5 +745,7 @@ h1, h2 { font-size: clamp(2.8rem, 5.8vw, 5rem); }
 .gallery-arrow:hover { background: #610782; transform: translateY(-50%) scale(1.08); }
 .gallery-previous { left: 14px; }
 .gallery-next { right: 14px; }
+.gallery-arrow[data-gallery-previous] { left: 14px; }
+.gallery-arrow[data-gallery-next] { right: 14px; }
 .gallery-count { position: absolute; z-index: 2; right: 12px; bottom: 12px; padding: 5px 9px; border-radius: 2px; color: #fff; background: rgba(33,26,35,.72); font-size: .7rem; letter-spacing: .08em; }
 
